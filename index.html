@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sound Board 2000</title>
+<style>
+
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg1:#bdeaff;--bg2:#ffd3f3;--bg3:#e4d4ff;
+  --ink:#0b3a6b;--panel:rgba(255,255,255,.55);--panel-edge:#ffffff;
+  --pink:#ff5fc8;--shadow:rgba(10,60,140,.35);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg1:#0a1b4a;--bg2:#3a0f5c;--bg3:#0b3b66;
+    --ink:#e8f6ff;--panel:rgba(20,30,80,.55);--panel-edge:#7fd8ff;--shadow:rgba(0,0,0,.5);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg1:#0a1b4a;--bg2:#3a0f5c;--bg3:#0b3b66;
+  --ink:#e8f6ff;--panel:rgba(20,30,80,.55);--panel-edge:#7fd8ff;--shadow:rgba(0,0,0,.5);
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{
+  margin:0;min-height:100vh;color:var(--ink);
+  font-family:"Trebuchet MS",Verdana,Tahoma,sans-serif;
+  background:
+    radial-gradient(circle at 15% 10%,rgba(255,255,255,.8) 0 6%,transparent 7%),
+    radial-gradient(circle at 85% 25%,rgba(255,255,255,.6) 0 4%,transparent 5%),
+    radial-gradient(circle at 70% 85%,rgba(255,255,255,.5) 0 5%,transparent 6%),
+    linear-gradient(135deg,var(--bg1),var(--bg2) 55%,var(--bg3));
+  background-attachment:fixed;
+}
+.wrap{max-width:980px;margin:0 auto;padding:22px 16px 40px}
+.window{
+  background:var(--panel);border:3px solid var(--panel-edge);border-radius:26px;
+  box-shadow:0 12px 30px var(--shadow),inset 0 0 22px rgba(255,255,255,.5);
+  backdrop-filter:blur(6px);overflow:hidden;
+}
+.titlebar{
+  display:flex;align-items:center;gap:10px;padding:10px 16px;color:#fff;
+  background:linear-gradient(#5fe0ff 0%,#18a8ff 48%,#0a7bff 52%,#3fc4ff 100%);
+  border-bottom:2px solid #fff;text-shadow:0 1px 2px rgba(0,40,100,.6);font-weight:bold;
+}
+.dots{margin-left:auto;display:flex;gap:7px}
+.dots i{width:16px;height:16px;border-radius:50%;border:1.5px solid #fff;
+  background:radial-gradient(circle at 35% 30%,#fff 0 18%,var(--pink) 45%,#c0188f)}
+.dots i:nth-child(2){background:radial-gradient(circle at 35% 30%,#fff 0 18%,#ffe45f 45%,#d19a00)}
+.dots i:nth-child(3){background:radial-gradient(circle at 35% 30%,#fff 0 18%,#6dff8a 45%,#12a63a)}
+header{text-align:center;padding:26px 16px 8px}
+h1{
+  margin:0;font-size:clamp(34px,8vw,64px);line-height:1;font-style:italic;font-weight:900;
+  background:linear-gradient(#fff 0%,#9fdcff 38%,#2a7bd6 50%,#7fd0ff 52%,#fff 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  -webkit-text-stroke:2px #0b4fa8;paint-order:stroke fill;
+  filter:drop-shadow(0 4px 0 rgba(255,95,200,.8)) drop-shadow(0 8px 10px var(--shadow));
+}
+.sub{margin:10px 0 0;font-size:15px}
+.ticker{
+  margin:16px 18px 6px;border-radius:999px;overflow:hidden;white-space:nowrap;
+  background:linear-gradient(#fff,#cfeaff 50%,#a9d8ff 52%,#e3f4ff);
+  border:2px solid #fff;box-shadow:inset 0 -3px 6px rgba(10,100,200,.25),0 3px 8px var(--shadow);
+  color:#0b3a6b;font-weight:bold;font-size:14px;padding:6px 0;
+}
+.ticker span{display:inline-block;padding-left:100%;animation:slide 22s linear infinite}
+@keyframes slide{to{transform:translateX(-100%)}}
+.grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));
+  gap:18px;padding:20px 18px 12px;
+}
+.btn{
+  position:relative;overflow:hidden;cursor:pointer;font:inherit;color:#0b3a6b;
+  min-height:130px;padding:14px 8px;border-radius:24px;border:2.5px solid #fff;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  background:linear-gradient(#e9f8ff,#9bdcff 50%,#58b8ff 52%,#b6e6ff);
+  box-shadow:0 8px 16px var(--shadow),inset 0 -6px 10px rgba(0,90,200,.25);
+  transition:transform .12s,box-shadow .12s;
+  -webkit-tap-highlight-color:transparent;
+}
+.btn:nth-child(3n+2){background:linear-gradient(#fff0fa,#ffb6e8 50%,#ff7ad0 52%,#ffd0f0)}
+.btn:nth-child(3n){background:linear-gradient(#f4ecff,#cdb3ff 50%,#a37dff 52%,#dccaff)}
+.btn::before{
+  content:"";position:absolute;left:8px;right:8px;top:5px;height:42%;border-radius:18px 18px 40px 40px;
+  background:linear-gradient(rgba(255,255,255,.85),rgba(255,255,255,.1));pointer-events:none;
+}
+.btn:hover{transform:translateY(-3px) scale(1.03)}
+.btn:active,.btn.on{transform:translateY(2px) scale(.96);box-shadow:0 3px 8px var(--shadow),inset 0 4px 10px rgba(0,60,160,.35)}
+.btn.on{animation:pulse .5s ease-in-out infinite alternate}
+@keyframes pulse{to{filter:brightness(1.12) saturate(1.2)}}
+.btn:focus-visible,.stop:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.emo{font-size:38px;line-height:1;position:relative;filter:drop-shadow(0 2px 2px rgba(0,40,100,.35))}
+.lab{font-size:14px;font-weight:bold;position:relative;text-shadow:0 1px 0 rgba(255,255,255,.8)}
+.key{position:absolute;top:10px;right:14px;font-size:11px;font-weight:bold;opacity:.7;z-index:1}
+.bar{text-align:center;padding:6px 16px 22px}
+.stop{
+  cursor:pointer;font:inherit;font-weight:bold;color:#fff;padding:10px 26px;border-radius:999px;
+  border:2.5px solid #fff;text-shadow:0 1px 2px rgba(80,0,40,.6);
+  background:linear-gradient(#ff9ad6,#ff3fb0 50%,#d4118a 52%,#ff6fc6);
+  box-shadow:0 6px 12px var(--shadow),inset 0 -4px 8px rgba(120,0,70,.3);
+}
+.stop:active{transform:translateY(2px)}
+footer{text-align:center;padding:0 16px 22px;font-size:13px}
+
+
+/* ---------- sections ---------- */
+.section-title{
+  display:flex;align-items:center;gap:10px;margin:14px 18px 0;padding:7px 16px;border-radius:999px;
+  color:#fff;font-weight:bold;border:2px solid #fff;text-shadow:0 1px 2px rgba(0,40,100,.6);
+  background:linear-gradient(#5fe0ff 0%,#18a8ff 48%,#0a7bff 52%,#3fc4ff 100%);
+  box-shadow:0 3px 8px var(--shadow);
+}
+.section-title.pink{background:linear-gradient(#ff9ad6,#ff3fb0 50%,#d4118a 52%,#ff6fc6);text-shadow:0 1px 2px rgba(80,0,40,.6)}
+.section-title small{margin-left:auto;font-weight:normal;opacity:.9}
+.btn.err{animation:shake .35s;filter:grayscale(.7)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.empty{margin:0;padding:18px 24px;font-size:14px;line-height:1.5;max-width:70ch}
+.empty code{background:rgba(255,255,255,.6);color:#0b3a6b;padding:1px 6px;border-radius:6px}
+
+/* ---------- songs ---------- */
+.songs{
+  list-style:none;margin:0;padding:16px 18px 8px;display:grid;gap:14px;
+  grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));
+}
+.song{
+  display:flex;align-items:center;gap:14px;padding:12px 18px 12px 12px;border-radius:26px;color:#0b3a6b;
+  border:2.5px solid #fff;
+  background:linear-gradient(#fff0fa,#ffd3f0 50%,#ffb0e4 52%,#ffe0f6);
+  box-shadow:0 8px 16px var(--shadow),inset 0 -6px 10px rgba(200,0,130,.18);
+}
+.song.playing{background:linear-gradient(#f0fbff,#b9ecff 50%,#7fd4ff 52%,#d4f3ff)}
+.song.err{filter:grayscale(.7)}
+.play{
+  flex:none;width:54px;height:54px;border-radius:50%;cursor:pointer;font:inherit;font-size:20px;color:#fff;
+  border:2.5px solid #fff;text-shadow:0 1px 2px rgba(0,40,100,.6);padding:0 0 0 3px;
+  background:linear-gradient(#9fe8ff,#18a8ff 50%,#0a7bff 52%,#5fd0ff);
+  box-shadow:0 5px 10px var(--shadow),inset 0 -4px 8px rgba(0,60,160,.3);
+  -webkit-tap-highlight-color:transparent;
+}
+.play:active{transform:translateY(2px)}
+.song.playing .play{padding:0;background:linear-gradient(#ff9ad6,#ff3fb0 50%,#d4118a 52%,#ff6fc6)}
+.play:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.meta{min-width:0;flex:1}
+.song .emo{font-size:20px;filter:none}
+.ttl{display:block;font-weight:bold;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.art{display:block;font-size:12px;opacity:.75;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prog{display:flex;align-items:center;gap:8px;margin-top:8px}
+.track{flex:1;height:8px;border-radius:999px;overflow:hidden;background:rgba(11,58,107,.2);box-shadow:inset 0 1px 2px rgba(0,0,0,.2)}
+.track i{display:block;height:100%;width:0;background:linear-gradient(#fff,#ff5fc8 45%,#d4118a)}
+.time{font-size:11px;font-variant-numeric:tabular-nums;min-width:68px;text-align:right}
+.status{min-height:20px;margin:6px 24px 0;font-size:13px;color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.ticker span,.btn.on{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="window">
+    <div class="titlebar">🔊 SoundBoard_2000.exe<div class="dots"><i></i><i></i><i></i></div></div>
+    <header>
+      <h1>SOUND★BOARD</h1>
+      <p class="sub">Tap a button (or press the key in its corner). Esc stops everything. ✨</p>
+    </header>
+    <div class="ticker"><span id="ticker">★ loading sounds ★</span></div>
+
+    <h2 class="section-title">🔊 Sounds <small id="soundCount"></small></h2>
+    <main class="grid" id="grid"></main>
+
+    <h2 class="section-title pink">🎵 Song peeks <small id="songCount"></small></h2>
+    <ul class="songs" id="songs"></ul>
+
+    <div class="status" id="status" role="status" aria-live="polite"></div>
+    <div class="bar"><button class="stop" id="stop" type="button">■ STOP ALL</button></div>
+    <footer>★ made by Mr. Lucas with care and lots of coffee, it took more than a week ★</footer>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script>
+(function(){
+var CFG = window.SOUNDBOARD || {};
+var DIR = {
+  sounds: (CFG.folders && CFG.folders.sounds) || 'sounds/',
+  songs:  (CFG.folders && CFG.folders.songs)  || 'pages/songs/'
+};
+var PEEK = CFG.previewSeconds || 30;
+var FADE = 1.5;
+var AUDIO_RE = /\.(mp3|wav|ogg|oga|m4a|aac|flac|opus|webm)$/i;
+var KEYS = '1234567890qwertyuiopasdfghjklzxcvbnm';
+
+var $ = function(id){ return document.getElementById(id); };
+var grid = $('grid'), songList = $('songs'), statusEl = $('status');
+var sounds = [], songs = [];
+var live = [];           // sound effects currently playing
+var current = null;      // song peek currently playing
+var statusTimer = 0;
+
+/* ---------- helpers ---------- */
+function say(msg){
+  statusEl.textContent = msg;
+  clearTimeout(statusTimer);
+  statusTimer = setTimeout(function(){ statusEl.textContent = ''; }, 7000);
+}
+function pretty(file){
+  var base = file.split('/').pop().replace(/\.[^.]+$/, '');
+  try { base = decodeURIComponent(base); } catch(e){}
+  return base.replace(/[-_]+/g, ' ').replace(/\s+/g, ' ').trim()
+             .replace(/\b([a-z])/g, function(m){ return m.toUpperCase(); });
+}
+function urlFor(dir, file){
+  if (/^(https?:|data:|blob:|\/|\.\.?\/)/i.test(file)) return file;
+  return dir + file.split('/').map(encodeURIComponent).join('/');
+}
+function fmt(sec){
+  sec = Math.max(0, Math.round(sec));
+  return Math.floor(sec / 60) + ':' + ('0' + (sec % 60)).slice(-2);
+}
+function esc(s){
+  return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; });
+}
+function normSound(e){
+  if (typeof e === 'string') e = { file: e };
+  return {
+    file: e.file, url: urlFor(DIR.sounds, e.file),
+    label: e.label || pretty(e.file), emoji: e.emoji || '🔊',
+    key: e.key, volume: e.volume, active: 0
+  };
+}
+function normSong(e){
+  if (typeof e === 'string') e = { file: e };
+  var title = e.title, artist = e.artist;
+  if (!title) {
+    var p = pretty(e.file);
+    var raw = e.file.split('/').pop().replace(/\.[^.]+$/, '');
+    try { raw = decodeURIComponent(raw); } catch(err){}
+    var i = raw.indexOf(' - ');
+    if (i > 0 && !artist) { artist = raw.slice(0, i).trim(); title = raw.slice(i + 3).trim(); }
+    else title = p;
+  }
+  return {
+    file: e.file, url: urlFor(DIR.songs, e.file), title: title, artist: artist || '',
+    emoji: e.emoji || '🎵', start: e.start || 0, length: e.length || PEEK
+  };
+}
+
+/* ---------- sounds ---------- */
+function flagError(el, url){
+  el.classList.add('err');
+  el.title = 'Could not load ' + url;
+  say('Could not load ' + url + ' — check the file name in config.js and that the file exists.');
+}
+function playSound(s, btn){
+  var a = new Audio(s.url);
+  if (typeof s.volume === 'number') a.volume = Math.min(1, Math.max(0, s.volume));
+  s.active++; btn.classList.remove('err'); btn.classList.add('on'); live.push(a);
+  a._finish = function(){
+    if (a._done) return; a._done = true;
+    live = live.filter(function(x){ return x !== a; });
+    if (--s.active <= 0) { s.active = 0; btn.classList.remove('on'); }
+  };
+  a.addEventListener('ended', a._finish);
+  a.addEventListener('error', function(){ a._finish(); flagError(btn, s.url); });
+  var p = a.play();
+  if (p && p.catch) p.catch(function(err){
+    a._finish();
+    if (err && err.name === 'NotSupportedError') flagError(btn, s.url);
+  });
+}
+function renderSounds(){
+  grid.innerHTML = '';
+  sounds.forEach(function(s, i){
+    var k = (s.key || KEYS.charAt(i) || '').toString().toLowerCase();
+    s._key = k;
+    var b = document.createElement('button');
+    b.className = 'btn'; b.type = 'button';
+    b.innerHTML = (k ? '<span class="key">' + esc(k) + '</span>' : '') +
+      '<span class="emo">' + esc(s.emoji) + '</span><span class="lab">' + esc(s.label) + '</span>';
+    b.addEventListener('click', function(){ playSound(s, b); });
+    s._btn = b;
+    grid.appendChild(b);
+  });
+  if (!sounds.length) {
+    grid.innerHTML = '<p class="empty">No sounds yet. Put audio files in <code>' + esc(DIR.sounds) +
+      '</code> and add them to <code>config.js</code>.</p>';
+  }
+  $('soundCount').textContent = sounds.length ? sounds.length + (sounds.length === 1 ? ' sound' : ' sounds') : '';
+}
+
+/* ---------- song peeks ---------- */
+function setRow(row, state, elapsed, len){
+  row.classList.toggle('playing', state);
+  var btn = row.querySelector('.play');
+  btn.textContent = state ? '■' : '▶';
+  btn.setAttribute('aria-label', (state ? 'Stop preview of ' : 'Play preview of ') + row._song.title);
+  row.querySelector('.track i').style.width = (len ? Math.min(100, elapsed / len * 100) : 0) + '%';
+  row.querySelector('.time').textContent = fmt(elapsed) + ' / ' + fmt(len);
+}
+function stopPeek(){
+  if (!current) return;
+  var st = current; current = null;
+  cancelAnimationFrame(st.raf);
+  st.audio.pause();
+  setRow(st.row, false, 0, st.song.length);
+}
+function playPeek(song, row){
+  if (current && current.song === song) { stopPeek(); return; }
+  stopPeek();
+  row.classList.remove('err');
+  var a = new Audio(song.url); a.preload = 'auto';
+  var st = { song: song, row: row, audio: a, len: song.length, t0: 0, raf: 0 };
+  current = st;
+  setRow(row, true, 0, st.len);
+
+  a.addEventListener('error', function(){
+    if (current !== st) return;
+    stopPeek(); row.classList.add('err'); flagError(row, song.url);
+  });
+  a.addEventListener('ended', function(){ if (current === st) stopPeek(); });
+
+  function tick(){
+    if (current !== st) return;
+    var el = (performance.now() - st.t0) / 1000;
+    var left = st.len - el;
+    if (left <= 0) { stopPeek(); return; }
+    a.volume = left < FADE ? Math.max(0, left / FADE) : 1;
+    setRow(row, true, el, st.len);
+    st.raf = requestAnimationFrame(tick);
+  }
+  function begin(){
+    if (current !== st) return;
+    var d = a.duration, start = song.start;
+    if (start === 'mid' || start === 'middle') start = isFinite(d) ? d * 0.4 : 0;
+    start = Number(start) || 0;
+    if (isFinite(d)) {
+      if (d <= st.len) { st.len = d; start = 0; }
+      else if (start + st.len > d) start = Math.max(0, d - st.len);
+    }
+    try { if (start > 0) a.currentTime = start; } catch(e){}
+    var p = a.play();
+    var go = function(){ if (current !== st) return; st.t0 = performance.now(); tick(); };
+    if (p && p.then) p.then(go).catch(function(err){
+      if (current !== st) return;
+      stopPeek();
+      if (err && err.name !== 'AbortError') flagError(row, song.url);
+    });
+    else go();
+  }
+  if (a.readyState >= 1) begin();
+  else a.addEventListener('loadedmetadata', begin, { once: true });
+}
+function renderSongs(){
+  stopPeek();
+  songList.innerHTML = '';
+  songs.forEach(function(song){
+    var row = document.createElement('li');
+    row.className = 'song'; row._song = song;
+    row.innerHTML =
+      '<button class="play" type="button"></button>' +
+      '<div class="meta"><span class="ttl">' + esc(song.emoji) + ' ' + esc(song.title) + '</span>' +
+      (song.artist ? '<span class="art">' + esc(song.artist) + '</span>' : '') +
+      '<div class="prog"><div class="track"><i></i></div><span class="time"></span></div></div>';
+    songList.appendChild(row);
+    setRow(row, false, 0, song.length);
+    row.querySelector('.play').addEventListener('click', function(){ playPeek(song, row); });
+  });
+  if (!songs.length) {
+    songList.innerHTML = '<li class="empty" style="grid-column:1/-1">No songs yet. Put audio files in <code>' +
+      esc(DIR.songs) + '</code> and add them to <code>songs</code> in <code>config.js</code>.</li>';
+  }
+  $('songCount').textContent = songs.length ? PEEK + 's peek' : '';
+}
+
+/* ---------- stop / keyboard ---------- */
+function stopAll(){
+  live.slice().forEach(function(a){ a.pause(); a._finish && a._finish(); });
+  live = [];
+  stopPeek();
+}
+$('stop').addEventListener('click', stopAll);
+document.addEventListener('keydown', function(e){
+  if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key === 'Escape') { stopAll(); return; }
+  var k = e.key.toLowerCase();
+  for (var i = 0; i < sounds.length; i++) {
+    if (sounds[i]._key === k && sounds[i]._btn) { sounds[i]._btn.click(); return; }
+  }
+});
+
+/* ---------- boot ---------- */
+function updateTicker(){
+  $('ticker').textContent = '★ ' + sounds.length + ' premium meme sounds loaded ★ ' + songs.length +
+    ' song peeks ★ best viewed at maximum volume ★ no dial-up required ★ click responsibly ★';
+}
+function renderAll(){ renderSounds(); renderSongs(); updateTicker(); }
+
+sounds = (CFG.sounds || []).map(normSound);
+songs  = (CFG.songs  || []).map(normSong);
+renderAll();
+
+// Optional: pick up files that exist in the folders but are not listed in config.js.
+function discover(dir){
+  return fetch(dir).then(function(r){
+    if (!r.ok) throw 0;
+    return r.text();
+  }).then(function(html){
+    var out = [], re = /href\s*=\s*["']([^"'#?]+)["']/gi, m;
+    while ((m = re.exec(html))) {
+      var name = m[1];
+      if (!AUDIO_RE.test(name)) continue;
+      name = name.split('/').pop();
+      try { name = decodeURIComponent(name); } catch(e){}
+      out.push(name);
+    }
+    return out;
+  }).catch(function(){ return []; });
+}
+if (CFG.autoDiscover !== false && /^https?:$/.test(location.protocol)) {
+  Promise.all([discover(DIR.sounds), discover(DIR.songs)]).then(function(r){
+    var known = function(list, f){ return list.some(function(x){ return x.file === f; }); };
+    var added = false;
+    r[0].forEach(function(f){ if (!known(sounds, f)) { sounds.push(normSound(f)); added = true; } });
+    r[1].forEach(function(f){ if (!known(songs, f))  { songs.push(normSong(f));  added = true; } });
+    if (added) { stopAll(); renderAll(); }
+  });
+}
+})();
+</script>
+</body>
+</html>
