@@ -1,6 +1,5 @@
 /* ==========================================================
    SOUND BOARD 2000 — config
-   Everything you normally need to edit lives in this file.
 
    ADD A SOUND  : drop the file in  sounds/  then add one line to `sounds`.
    ADD A SONG   : drop the file in  pages/songs/  then add one line to `songs`.
@@ -38,20 +37,33 @@ window.SOUNDBOARD = {
   autoDiscover: true,
 
   sounds: [
-    { file: "among-us-reveal.mp3", label: "Among Us Reveal", emoji: "🚀" },
+    { file: "among-us-reveal.mp3", label: "Reveal", emoji: "🧐" },
     { file: "oh-my-god.mp3",       label: "Oh My God",       emoji: "😱" },
-    { file: "vine-boom.mp3",       label: "Vine Boom",       emoji: "💥" },
-    { file: "minecraft-oof.mp3",   label: "Minecraft Oof",   emoji: "🧱" },
+    { file: "vine-boom.mp3",       label: "Boom",       emoji: "🧐" },
+    { file: "minecraft-oof.mp3",   label: "Oof",   emoji: "😖" },
     { file: "fail.mp3",            label: "Fail",            emoji: "❌" },
-    { file: "anime-wow.mp3",       label: "Anime Wow",       emoji: "✨" },
-    { file: "nope.mp3",            label: "Nope",            emoji: "🔧" },
+    { file: "anime-wow.mp3",       label: "Wow",       emoji: "✨" },
+    { file: "nope.mp3",            label: "Nope",            emoji: "☝️" },
     { file: "sad-violin.mp3",      label: "Sad Violin",      emoji: "🎻" },
-    { file: "bruh.mp3",            label: "Bruh",            emoji: "🤦" }
+    { file: "bruh.mp3",            label: "Bruh",            emoji: "🤦" },
+    { file: "-",            label: "-",            emoji: "🤦" },
+    { file: "-",            label: "-",            emoji: "🤦" },
+    { file: "-",            label: "-",            emoji: "🤦" },
+    { file: "-",            label: "-",            emoji: "🤦" },
+    { file: "-",            label: "-",            emoji: "🤦" },
+    { file: "-",            label: "-",            emoji: "🤦" },
+    { file: "-",            label: "-",            emoji: "🤦" },
+    { file: "-",            label: "-",            emoji: "🤦" },
+     
     // , "another-sound.mp3"
     // , { file: "airhorn.mp3", label: "Airhorn", emoji: "📣", volume: 0.6 }
   ],
 
   songs: [
+   { file: "Bossa.mp3", title: "Bossa", artist: "Bossa", start: 45 },
+   { file: "my-song.mp3", title: "My Song", artist: "Me", start: 45 },
+   { file: "my-song.mp3", title: "My Song", artist: "Me", start: 45 },
+   { file: "my-song.mp3", title: "My Song", artist: "Me", start: 45 },
     // "Daft Punk - One More Time.mp3",
     // { file: "my-song.mp3", title: "My Song", artist: "Me", start: 45 },
     // { file: "another.mp3", start: "mid", length: 20 }
