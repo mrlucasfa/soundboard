@@ -38,34 +38,47 @@ window.SOUNDBOARD = {
 
   sounds: [
     { file: "among-us-reveal.mp3", label: "Reveal", emoji: "🧐" },
-    { file: "oh-my-god.mp3",       label: "Oh My God",       emoji: "😱" },
-    { file: "vine-boom.mp3",       label: "Boom",       emoji: "🧐" },
-    { file: "minecraft-oof.mp3",   label: "Oof",   emoji: "😖" },
-    { file: "fail.mp3",            label: "Fail",            emoji: "❌" },
-    { file: "anime-wow.mp3",       label: "Wow",       emoji: "✨" },
-    { file: "nope.mp3",            label: "Nope",            emoji: "☝️" },
-    { file: "sad-violin.mp3",      label: "Sad Violin",      emoji: "🎻" },
-    { file: "bruh.mp3",            label: "Bruh",            emoji: "🤦" },
-    { file: "-",            label: "-",            emoji: "🤦" },
-    { file: "-",            label: "-",            emoji: "🤦" },
-    { file: "-",            label: "-",            emoji: "🤦" },
-    { file: "-",            label: "-",            emoji: "🤦" },
-    { file: "-",            label: "-",            emoji: "🤦" },
-    { file: "-",            label: "-",            emoji: "🤦" },
-    { file: "-",            label: "-",            emoji: "🤦" },
-    { file: "-",            label: "-",            emoji: "🤦" },
-     
-    // , "another-sound.mp3"
+    { file: "oh-my-god.mp3", label: "Oh My God", emoji: "😱" },
+    { file: "vine-boom.mp3", label: "Boom", emoji: "💥" },
+    { file: "minecraft-oof.mp3", label: "Oof", emoji: "😖" },
+    { file: "fail.mp3", label: "Fail", emoji: "❌" },
+    { file: "anime-wow.mp3", label: "Wow", emoji: "✨" },
+    { file: "nope.mp3", label: "Nope", emoji: "☝️" },
+    { file: "sad-violin.mp3", label: "Sad Violin", emoji: "🎻" },
+    { file: "bruh.mp3", label: "Bruh", emoji: "🤦" },
+
     // , { file: "airhorn.mp3", label: "Airhorn", emoji: "📣", volume: 0.6 }
   ],
 
   songs: [
-   { file: "pages/songs/Bossa.mp3", title: "Bossa", artist: "Bossa", start: 45 },
-   { file: "my-song.mp3", title: "My Song", artist: "Me", start: 45 },
-   { file: "my-song.mp3", title: "My Song", artist: "Me", start: 45 },
-   { file: "my-song.mp3", title: "My Song", artist: "Me", start: 45 },
-    // "Daft Punk - One More Time.mp3",
-    // { file: "my-song.mp3", title: "My Song", artist: "Me", start: 45 },
-    // { file: "another.mp3", start: "mid", length: 20 }
+    { file: "Bossa.mp3", title: "Bossa", emoji: "🎷", start: "mid" },
+    { file: "Breathe.mp3", title: "Breathe", emoji: "🌬️", start: "mid" },
+    { file: "Breeze.mp3", title: "Breeze", emoji: "🍃", start: "mid" },
+    { file: "Dreamy.mp3", title: "Dreamy", emoji: "💭", start: "mid" },
+    { file: "Emotional.mp3", title: "Emotional", emoji: "🥹", start: "mid" },
+    { file: "Farming.mp3", title: "Farming", emoji: "🌾", start: "mid" },
+    { file: "Frost.mp3", title: "Frost", emoji: "❄️", start: "mid" },
+    { file: "Futuristic.mp3", title: "Futuristic", emoji: "🚀", start: "mid" },
+    { file: "Gentle.mp3", title: "Gentle", emoji: "🕊️", start: "mid" },
+    { file: "Global.mp3", title: "Global", emoji: "🌍", start: "mid" },
+    { file: "Huge.mp3", title: "Huge", emoji: "🏔️", start: "mid" },
+    { file: "Lobby.mp3", title: "Lobby", emoji: "🛎️", start: "mid" },
+    { file: "Muddy.mp3", title: "Muddy", emoji: "🐸", start: "mid" },
+    { file: "Nightlife.mp3", title: "Nightlife", emoji: "🌃", start: "mid" },
+    { file: "Oceanic.mp3", title: "Oceanic", emoji: "🌊", start: "mid" },
+    { file: "Optimistic.mp3", title: "Optimistic", emoji: "🌈", start: "mid" },
+    { file: "Positive.mp3", title: "Positive", emoji: "😄", start: "mid" },
+    { file: "Relaxed.mp3", title: "Relaxed", emoji: "😌", start: "mid" },
+    { file: "Retro.mp3", title: "Retro", emoji: "📼", start: "mid" },
+    { file: "Runner.mp3", title: "Runner", emoji: "🏃", start: "mid" },
+    { file: "Sailing.mp3", title: "Sailing", emoji: "⛵", start: "mid" },
+    { file: "Snorkeling.mp3", title: "Snorkeling", emoji: "🤿", start: "mid" },
+    { file: "Stylish.mp3", title: "Stylish", emoji: "😎", start: "mid" },
+    { file: "Sunny.mp3", title: "Sunny", emoji: "☀️", start: "mid" },
+    { file: "Television.mp3", title: "Television", emoji: "📺", start: "mid" },
+    { file: "Tense.mp3", title: "Tense", emoji: "😬", start: "mid" },
+    { file: "Woods.mp3", title: "Woods", emoji: "🌲", start: "mid" },
+
+    // { file: "another.mp3", title: "Another", artist: "Me", start: 45, length: 20 }
   ]
 };
