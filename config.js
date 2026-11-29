@@ -63,7 +63,7 @@ window.SOUNDBOARD = {
     { file: "Global.mp3", title: "Global", emoji: "🌍", start: "mid" },
     { file: "Huge.mp3", title: "Huge", emoji: "🏔️", start: "mid" },
     { file: "Lobby.mp3", title: "Lobby", emoji: "🛎️", start: "mid" },
-    { file: "Muddy.mp3", title: "Muddy", emoji: "🐸", start: "mid" },
+    { file: "Muddy.mp3", title: "Muddy", emoji: "🤠", start: "mid" },
     { file: "Nightlife.mp3", title: "Nightlife", emoji: "🌃", start: "mid" },
     { file: "Oceanic.mp3", title: "Oceanic", emoji: "🌊", start: "mid" },
     { file: "Optimistic.mp3", title: "Optimistic", emoji: "🌈", start: "mid" },
@@ -74,10 +74,10 @@ window.SOUNDBOARD = {
     { file: "Sailing.mp3", title: "Sailing", emoji: "⛵", start: "mid" },
     { file: "Snorkeling.mp3", title: "Snorkeling", emoji: "🤿", start: "mid" },
     { file: "Stylish.mp3", title: "Stylish", emoji: "😎", start: "mid" },
-    { file: "Sunny.mp3", title: "Sunny", emoji: "☀️", start: "mid" },
+    { file: "Sunny.mp3", title: "Sunny", emoji: "☀️", start: 0, length: 30 },
     { file: "Television.mp3", title: "Television", emoji: "📺", start: "mid" },
     { file: "Tense.mp3", title: "Tense", emoji: "😬", start: 0, length: 30 },
-    { file: "Woods.mp3", title: "Woods", emoji: "🌲", start: "mid" },
+    { file: "Woods.mp3", title: "Woods", emoji: "🌲", start: 1, length: 30 },
 
     // { file: "another.mp3", title: "Another", artist: "Me", start: 45, length: 20 }
   ]
