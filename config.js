@@ -76,7 +76,7 @@ window.SOUNDBOARD = {
     { file: "Stylish.mp3", title: "Stylish", emoji: "😎", start: "mid" },
     { file: "Sunny.mp3", title: "Sunny", emoji: "☀️", start: "mid" },
     { file: "Television.mp3", title: "Television", emoji: "📺", start: "mid" },
-    { file: "Tense.mp3", title: "Tense", emoji: "😬", start: "mid" },
+    { file: "Tense.mp3", title: "Tense", emoji: "😬", start: 0, length: 30 },
     { file: "Woods.mp3", title: "Woods", emoji: "🌲", start: "mid" },
 
     // { file: "another.mp3", title: "Another", artist: "Me", start: 45, length: 20 }
