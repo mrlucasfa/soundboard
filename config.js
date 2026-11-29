@@ -60,7 +60,7 @@ window.SOUNDBOARD = {
   ],
 
   songs: [
-   { file: "Bossa.mp3", title: "Bossa", artist: "Bossa", start: 45 },
+   { file: "pages/songs/Bossa.mp3", title: "Bossa", artist: "Bossa", start: 45 },
    { file: "my-song.mp3", title: "My Song", artist: "Me", start: 45 },
    { file: "my-song.mp3", title: "My Song", artist: "Me", start: 45 },
    { file: "my-song.mp3", title: "My Song", artist: "Me", start: 45 },
